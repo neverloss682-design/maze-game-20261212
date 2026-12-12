@@ -1,0 +1,50 @@
+/* Lantern Cartographer — page frame. The whole game is drawn on one canvas
+   so the maze, the filling map and the HUD always share one composition. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #070b14;
+  color: #f3ead2;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(900px 520px at 32% 18%, rgba(255, 176, 72, 0.14), transparent 60%),
+    radial-gradient(760px 560px at 82% 88%, rgba(45, 212, 191, 0.10), transparent 62%),
+    #070b14;
+}
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+  aspect-ratio: 1280 / 800;
+  margin: 0 auto;
+}
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(243, 234, 210, 0.14);
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  position: absolute;
+  inset: auto 16px 12px 16px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #cbbd93;
+  pointer-events: none;
+}
+body.playing #fallback { display: none; }
+@media (max-width: 720px) {
+  #game-canvas { border-radius: 0; }
+}
